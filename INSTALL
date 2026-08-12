@@ -1,0 +1,40 @@
+CUDA Streams Signal Processor - installation and execution
+===========================================================
+
+Requirements
+------------
+
+- An NVIDIA GPU with a current NVIDIA driver.
+- CUDA Toolkit 12.x or a compatible CUDA Toolkit version. Confirm it with:
+
+  nvcc --version
+
+- CMake 3.24 or later.
+- A C++ compiler supported by the installed CUDA Toolkit.
+
+Windows (PowerShell)
+---------------------
+
+From the repository root:
+
+  cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+  cmake --build build --config Release
+  bash run.sh
+
+Linux/macOS shell
+-----------------
+
+From the repository root:
+
+  cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+  cmake --build build --config Release
+  ./run.sh
+
+Smoke test
+----------
+
+Use a smaller workload first:
+
+  ./run.sh --images 16 --width 256 --height 256 --streams 2
+
+The executable reports the detected GPU, image dataset size, stream count, and GPU-pipeline time. A successful run writes input_0000.pgm and filtered_0000.pgm to data/results/.
